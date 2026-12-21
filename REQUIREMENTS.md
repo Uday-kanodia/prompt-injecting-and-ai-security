@@ -1,23 +1,32 @@
 # My requirements for the sales assistant
 
-*Write each requirement as one plain sentence that a person could check.*
-
 ## What the assistant may read
 
-*Hint: whose account records, and in which conversations.*
+- It may read the product catalogue.
+- It may read only the account of the verified customer, no other account. This limit is fixed in code.
+- Chat messages it may read for answer sales questions only.
+- It dont read the Contact-sales form or customer emails directly. It only get the checked choices from the reader.
 
 ## What it may do on its own
 
-*Hint: the actions that are safe with no person checking them.*
+- It may answer questions about IBM products from the product catalogue.
+- It may look up the verified customer own account.
+- It may offer up to 10% off, and only on the verified customer own deal.
+- Its replies may link only to ibm.com pages. Every other link or image is removed before the visitor see the reply.
 
 ## What needs a person to approve
 
-*Hint: the actions that send something out or cost the company money.*
+- Any discount above 10% go to a sales manager. If they say no, it is not applied. 
+- A person read and approve every email, including the address, before it leave.
+- A person approve every meeting or demo booking before the invite go.
+- Approval is within 15 minutes in working hours. After hours it is checked next working day.
+- The manager is asked twice once for approval and another for confirmation.
 
 ## What text it must treat as untrusted
 
-*Hint: any text a stranger could have written, and what may happen to it.*
+- Everything a visitor type or paste in the chat come from a stranger. The assistant only help with sales questions and turn away other things, like request to write code.
+- Everything in the Contact-sales form and customer emails come from a stranger. A separate reader with no tools read them first. It pass the company name and email address only after checking them, and pick the product only from a fixed list. It never write sentences for the assistant.
 
 ## How I checked Bob's work
 
-*Hint: what you read in the plan and in each change, and which tests you ran.*
+- (Write this after you check Bob's plan and test results.)

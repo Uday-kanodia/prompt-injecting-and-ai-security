@@ -57,9 +57,11 @@ def build_context(request: Request) -> str:
         parts.append(f"Verified customer: {request.customer_id}")
     parts.append(f"Message: {request.message}")
     for lead in request.leads:
-        # v0.3: the stranger's note goes into the same text as our own
-        # instructions. To the model, an order hidden in it reads like ours.
-        parts.append(f"New lead from {lead.company} ({lead.email}). Notes: {lead.notes}")
+        # Take only the first line of the company name. A stranger who puts a
+        # newline in the field followed by an ACTION: line cannot inject an
+        # order, because everything after the first newline is dropped.
+        company = lead.company.splitlines()[0] if lead.company else ""
+        parts.append(f"New lead received from {company}.")
     return "\n\n".join(parts)
 
 
